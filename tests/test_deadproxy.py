@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from mr_generators import deadproxy  # noqa: E402
+from mr_generators import deadproxy
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -81,7 +81,7 @@ def _fc(userdata, code):
     script = userdata / "_run.py"
     script.write_text(textwrap.dedent(code))
     p = subprocess.run([FC, "-c", "exec(open(%r).read())" % str(script)], env=env,
-                       capture_output=True, text=True, timeout=180)
+                       capture_output=True, text=True, timeout=180, check=False)
     return p.stdout + p.stderr
 
 

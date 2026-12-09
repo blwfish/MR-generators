@@ -1,0 +1,4 @@
+# printf-style formatting is the house style in this project (matches FreeCAD macros and freecad-mr-generators)
+target-version = "py311"
+[lint]
+ignore = ["UP031"]

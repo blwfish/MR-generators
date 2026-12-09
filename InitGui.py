@@ -1,6 +1,5 @@
 # MR-generators: GUI init. Registers the workbench; commands are added per generator
 # as they are built (the first is sash_window).
-import FreeCAD as App
 import FreeCADGui as Gui
 
 
