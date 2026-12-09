@@ -1,0 +1,5 @@
+# Dependencies for `python3 -m pytest` outside FreeCAD. FreeCAD/Part come from
+# FreeCAD's own Python and are never pip-installed; FreeCAD-backed tests skip
+# unless FREECADCMD points at a FreeCADCmd binary.
+pytest
+pytest-cov

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
+  <name>MR-generators</name>
+  <description>Parametric model-railroad generators for FreeCAD (sash windows first).</description>
+  <version>0.1.0</version>
+  <date>2026-12-09</date>
+  <maintainer email="blwfish@users.noreply.github.com">Brian L Wong</maintainer>
+  <license file="LICENSE">MIT</license>
+  <url type="repository" branch="main">https://github.com/blwfish/MR-generators</url>
+  <content>
+    <workbench>
+      <classname>MRGeneratorsWorkbench</classname>
+      <subdirectory>./</subdirectory>
+    </workbench>
+  </content>
+</package>
