@@ -248,7 +248,8 @@ class SashWindowViewProxy:
         vobj.Proxy = self
 
     def getIcon(self):
-        return ""
+        from ..icons import icon_path
+        return icon_path("sash_window.svg")
 
     def attach(self, vobj):
         self.Object = vobj.Object

@@ -3,7 +3,16 @@
 A FreeCAD workbench of parametric model-railroad generators. The sash window is the first;
 the older macro generators in `freecad-mr-generators` will be moved here later.
 
-Status: skeleton. Design spec: `design-docs/freecad/window-generator-spec.md`.
+Status: the sash window generator works end to end (geometry, shapes, FeaturePython proxy, presets, commands,
+toolbar). Design spec: `design-docs/freecad/window-generator-spec.md`.
+
+## Using it
+
+Pick the **MR generators** workbench. **Add sash window** asks for a preset and creates a window in the active document,
+creating the document's `ModelSettings` (Scale 87, thickness 0.2 mm, kerf 0.2 mm) if it has none; it is one undo step.
+Edit a window's properties (sizes, panes, `UpperSashOpen` / `LowerSashOpen` percentages) and it rebuilds as ONE fused
+solid. **Verify sash windows** recomputes every window and reports failures, ambiguous settings and windows whose
+generator is not loaded.
 
 ## Install
 

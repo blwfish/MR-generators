@@ -38,15 +38,16 @@ def install(tmp_path, name="ud"):
     (ud / "home").mkdir(parents=True)
     wb = ud / "Mod" / "MR-generators"
     wb.mkdir(parents=True)
-    shutil.copy(REPO / "Init.py", wb / "Init.py")
+    for filename in ("Init.py", "InitGui.py", "package.xml"):
+        shutil.copy(REPO / filename, wb / filename)
     shutil.copytree(REPO / "mr_generators", wb / "mr_generators", ignore=shutil.ignore_patterns("__pycache__"))
     return ud
 
 
-def fc(ud, body, timeout=300):
-    """Run `body` in a fresh process; returns (result, full_output). The result is whatever the scenario dump()ed."""
+def fc(ud, *bodies, timeout=300):
+    """Run the body parts (each dedented on its own, so they can be concatenated) in a fresh process; returns (result, full_output). The result is whatever the scenario dump()ed."""
     script = Path(ud) / "_scenario.py"
-    script.write_text("HERE = %r\n" % str(ud) + PREAMBLE + textwrap.dedent(body))
+    script.write_text("HERE = %r\n" % str(ud) + PREAMBLE + "".join(textwrap.dedent(b) for b in bodies))
     env = dict(os.environ, FREECAD_USER_DATA=str(ud), FREECAD_USER_HOME=str(Path(ud) / "home"))
     p = subprocess.run([FC, "-c", f"exec(open({str(script)!r}).read())"], env=env, capture_output=True, text=True,
                        timeout=timeout, check=False)
